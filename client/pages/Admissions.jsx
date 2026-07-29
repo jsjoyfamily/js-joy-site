@@ -51,8 +51,6 @@ export default function Admissions() {
     {
       program: "Infant Care",
       ageRange: "6-12 months",
-      fullTime: "$2,400",
-      partTime: "$800",
       features: [
         "Individual attention",
         "Flexible feeding",
@@ -63,8 +61,6 @@ export default function Admissions() {
     {
       program: "Toddler Program",
       ageRange: "1-2 years",
-      fullTime: "$2,100",
-      partTime: "$700",
       features: [
         "Individual activities",
         "Language development",
@@ -75,35 +71,12 @@ export default function Admissions() {
     {
       program: "Beginner Preschool",
       ageRange: "3-4 years",
-      fullTime: "$2,000",
-      partTime: "$700",
       features: [
         "School readiness",
         "Pre-academic skills",
         "Independence building",
         "Potty training support",
       ],
-    },
-  ];
-
-  const paymentOptions = [
-    {
-      icon: CreditCard,
-      title: "Monthly Payment",
-      description: "Pay monthly tuition by the 1st of each month",
-      details: "Automatic bank draft or credit card payment available",
-    },
-    {
-      icon: DollarSign,
-      title: "Annual Discount",
-      description: "Save 5% with annual payment in advance",
-      details: "One-time payment for the full year",
-    },
-    {
-      icon: FileText,
-      title: "Sibling Discount",
-      description: "5% discount for second child and beyond",
-      details: "Applied automatically to additional children",
     },
   ];
 
@@ -116,124 +89,50 @@ export default function Admissions() {
     { icon: Shield, service: "Licensed and insured facility" },
   ];
 
-  const calendarEvents = [
+  const holidayGroups = [
     {
-      date: "January 1",
-      event: "New Year's Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
+      month: "January",
+      events: ["New Year's Day (Jan 1)", "Martin Luther King Jr. Day (3rd Mon)"],
     },
     {
-      date: "3rd Monday, January",
-      event: "Martin Luther King Jr. Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
+      month: "February",
+      events: ["Presidents' Day (3rd Mon)"],
     },
     {
-      date: "3rd Monday, February",
-      event: "Presidents' Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
+      month: "March",
+      events: ["César Chávez Day (Mar 31)"],
     },
     {
-      date: "March 31",
-      event: "César Chávez Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
+      month: "May",
+      events: ["Memorial Day (Last Mon)"],
     },
     {
-      date: "Last Monday, May",
-      event: "Memorial Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
+      month: "June",
+      events: ["Juneteenth (Jun 19)"],
     },
     {
-      date: "June 19",
-      event: "Juneteenth",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
+      month: "July",
+      events: ["Independence Day (Jul 4)", "Summer Break — 1 week (dates announced in June)"],
     },
     {
-      date: "July 4",
-      event: "Independence Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
+      month: "September",
+      events: ["Labor Day (1st Mon)"],
     },
     {
-      date: "1st Monday, September",
-      event: "Labor Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
+      month: "November",
+      events: ["Veterans Day (Nov 11)", "Thanksgiving Day (4th Thu)", "Day After Thanksgiving"],
     },
     {
-      date: "November 11",
-      event: "Veterans Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
-    },
-    {
-      date: "4th Thursday, November",
-      event: "Thanksgiving Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
-    },
-    {
-      date: "Day after Thanksgiving",
-      event: "Day After Thanksgiving",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
-    },
-    {
-      date: "December 24",
-      event: "Christmas Eve",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
-    },
-    {
-      date: "December 25",
-      event: "Christmas Day",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
-    },
-    {
-      date: "December 26–30",
-      event: "Winter Break",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
-    },
-    {
-      date: "December 31",
-      event: "New Year's Eve",
-      type: "Closed",
-      color: "bg-red-100 text-red-800",
-    },
-    {
-      date: "One week in July",
-      event: "Summer Break (dates announced in June)",
-      type: "Closed",
-      color: "bg-orange-100 text-orange-800",
+      month: "December",
+      events: ["Christmas & Winter Break (Dec 24–30)", "New Year's Eve (Dec 31)"],
     },
   ];
 
+
   const specialEvents = [
-    {
-      date: "2nd Sunday, May",
-      event: "Mother's Day Celebration",
-      type: "Celebration",
-      color: "bg-pink-100 text-pink-800",
-    },
-    {
-      date: "October 31",
-      event: "Halloween",
-      type: "Celebration",
-      color: "bg-orange-100 text-orange-800",
-    },
-    {
-      date: "October / November",
-      event: "Diwali",
-      type: "Celebration",
-      color: "bg-yellow-100 text-yellow-800",
-    },
+    { month: "May", event: "Mother's Day Celebration (2nd Sun)", color: "bg-pink-100 text-pink-800" },
+    { month: "October", event: "Halloween (Oct 31)", color: "bg-orange-100 text-orange-800" },
+    { month: "Oct/Nov", event: "Diwali", color: "bg-yellow-100 text-yellow-800" },
   ];
 
   const communicationMethods = [
@@ -297,22 +196,18 @@ export default function Admissions() {
       download: "Js-Joy-Family-Daycare-Policies.pdf",
     },
     {
-      icon: Calendar,
-      title: "Annual Calendar",
-      description: "Full year calendar with holidays and events",
-      action: "View Calendar",
-    },
-    {
       icon: Utensils,
       title: "Weekly Menus",
       description: "Nutritious meal plans and snack schedules",
-      action: "See This Week",
+      action: "Coming Soon",
+      comingSoon: true,
     },
     {
       icon: Activity,
       title: "Development Guides",
       description: "Age-appropriate developmental milestone information",
-      action: "Learn More",
+      action: "Coming Soon",
+      comingSoon: true,
     },
   ];
 
@@ -332,7 +227,7 @@ export default function Admissions() {
             </span>
           </h1>
           <p className="text-xl lg:text-2xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed">
-            From tuition information to daily communication, we've made it easy
+            From program details to daily communication, we've made it easy
             for parents to stay connected and informed about their child's care
             and development.
           </p>
@@ -342,9 +237,9 @@ export default function Admissions() {
               className="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105"
               onClick={() => scrollToSection("tuition")}
             >
-              <DollarSign className="w-12 h-12 text-green-500 mx-auto mb-3" />
-              <h3 className="font-bold text-gray-900">Tuition & Fees</h3>
-              <p className="text-sm text-gray-600">Transparent pricing</p>
+              <Heart className="w-12 h-12 text-green-500 mx-auto mb-3" />
+              <h3 className="font-bold text-gray-900">Programs & Care</h3>
+              <p className="text-sm text-gray-600">Age-based programs</p>
             </div>
             <div
               className="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105"
@@ -371,15 +266,15 @@ export default function Admissions() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="inline-block px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-semibold mb-4">
-              💰 Tuition Information
+              📋 Program Information
             </span>
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
               Affordable Quality Care
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Our competitive rates include everything your child needs for a
-              nurturing and educational experience. No hidden fees, no
-              surprises.
+              Each program is thoughtfully designed to support your child's
+              growth and development. Please contact us directly to learn about
+              enrollment availability and program details.
             </p>
           </div>
 
@@ -419,22 +314,6 @@ export default function Admissions() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-gray-900 mb-1">
-                      {rate.fullTime}
-                      <span className="text-sm text-gray-500">/month</span>
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      Full-time (5 days/week)
-                    </div>
-                    <div className="text-2xl font-bold text-gray-700 mt-2">
-                      {rate.partTime}
-                      <span className="text-sm text-gray-500">/week</span>
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      Part-time (full week)
-                    </div>
-                  </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-3">
                       What's Included:
@@ -456,69 +335,33 @@ export default function Admissions() {
             ))}
           </div>
 
-          {/* Payment Options */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-8">
-                Payment Options
-              </h3>
-              <div className="space-y-6">
-                {paymentOptions.map((option, index) => (
-                  <Card
-                    key={index}
-                    className="border-l-4 border-green-500 hover:shadow-lg transition-all duration-300"
-                  >
-                    <CardContent className="p-6">
-                      <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
-                          <option.icon className="w-6 h-6 text-green-600" />
-                        </div>
-                        <div>
-                          <h4 className="font-bold text-gray-900 mb-2">
-                            {option.title}
-                          </h4>
-                          <p className="text-gray-700 mb-2">
-                            {option.description}
-                          </p>
-                          <p className="text-sm text-gray-600">
-                            {option.details}
-                          </p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-8">
-                What's Included
-              </h3>
-              <Card className="overflow-hidden">
-                <CardContent className="p-8">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {includedServices.map((service, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center gap-3 p-3 bg-green-50 rounded-lg"
-                      >
-                        <service.icon className="w-5 h-5 text-green-600 flex-shrink-0" />
-                        <span className="text-sm text-gray-700">
-                          {service.service}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-6 pt-6 border-t text-center">
-                    <p className="text-sm text-gray-600 italic">
-                      No additional fees for supplies, activities, or field
-                      trips
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+          {/* What's Included */}
+          <div className="mt-4">
+            <h3 className="text-3xl font-bold text-gray-900 mb-8 text-center">
+              Care Includes
+            </h3>
+            <Card className="overflow-hidden max-w-3xl mx-auto">
+              <CardContent className="p-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {includedServices.map((service, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center gap-3 p-3 bg-green-50 rounded-lg"
+                    >
+                      <service.icon className="w-5 h-5 text-green-600 flex-shrink-0" />
+                      <span className="text-sm text-gray-700">
+                        {service.service}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-6 pt-6 border-t text-center">
+                  <p className="text-sm text-gray-600">
+                    Contact us to learn more about enrollment and program details.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -534,7 +377,7 @@ export default function Admissions() {
               �� Calendar & Events
             </span>
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-              Stay Informed & Connected
+              Stay Connected
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Never miss important dates, special events, or celebrations. Our
@@ -550,32 +393,54 @@ export default function Admissions() {
                 <CalendarDays className="w-6 h-6 text-blue-600" />
                 Holiday Calendar
               </h3>
-              <div className="space-y-4">
-                {calendarEvents.map((event, index) => (
-                  <Card
-                    key={index}
-                    className="hover:shadow-lg transition-all duration-300"
-                  >
-                    <CardContent className="p-4">
-                      <div className="flex items-center justify-between">
-                        <div className="flex-1">
-                          <div className="font-semibold text-gray-900">
-                            {event.event}
-                          </div>
-                          <div className="text-sm text-gray-600">
-                            {event.date}
-                          </div>
+              <Card>
+                <CardContent className="p-6">
+                  <div className="space-y-4">
+                    {holidayGroups.map((group, index) => (
+                      <div key={index} className="flex gap-4 items-start">
+                        <span className="w-24 shrink-0 text-xs font-bold text-blue-700 bg-blue-50 rounded px-2 py-1 text-center mt-0.5">
+                          {group.month}
+                        </span>
+                        <ul className="space-y-1 flex-1">
+                          {group.events.map((event, idx) => (
+                            <li key={idx} className="flex items-center gap-2 text-sm text-gray-700">
+                              <span className="w-1.5 h-1.5 bg-red-400 rounded-full shrink-0" />
+                              {event}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-6 pt-4 border-t text-xs text-gray-500">
+                    All listed dates are closures. Emergency closure notifications sent via app and email.
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="mt-6">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <Star className="w-5 h-5 text-yellow-500" />
+                    Special Events
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="pt-0">
+                  <div className="space-y-3">
+                    {specialEvents.map((ev, index) => (
+                      <div key={index} className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <span className="w-16 text-xs font-semibold text-gray-500 shrink-0">{ev.month}</span>
+                          <span className="text-sm text-gray-800">{ev.event}</span>
                         </div>
-                        <span
-                          className={`px-3 py-1 rounded-full text-xs font-medium ${event.color}`}
-                        >
-                          {event.type}
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${ev.color}`}>
+                          Celebration
                         </span>
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
             </div>
 
             {/* Operating Hours & Schedule */}
@@ -639,36 +504,6 @@ export default function Admissions() {
                 </CardContent>
               </Card>
 
-              <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                <Star className="w-6 h-6 text-yellow-500" />
-                Special Events
-              </h3>
-              <div className="space-y-4">
-                {specialEvents.map((event, index) => (
-                  <Card
-                    key={index}
-                    className="hover:shadow-lg transition-all duration-300"
-                  >
-                    <CardContent className="p-4">
-                      <div className="flex items-center justify-between">
-                        <div className="flex-1">
-                          <div className="font-semibold text-gray-900">
-                            {event.event}
-                          </div>
-                          <div className="text-sm text-gray-600">
-                            {event.date}
-                          </div>
-                        </div>
-                        <span
-                          className={`px-3 py-1 rounded-full text-xs font-medium ${event.color}`}
-                        >
-                          {event.type}
-                        </span>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
             </div>
           </div>
         </div>
@@ -735,11 +570,11 @@ export default function Admissions() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="flex flex-wrap justify-center gap-6">
               {parentResources.map((resource, index) => (
                 <div
                   key={index}
-                  className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-center hover:bg-white/20 transition-all duration-300"
+                  className="bg-white/10 backdrop-blur-sm rounded-lg p-6 text-center hover:bg-white/20 transition-all duration-300 w-full sm:w-64"
                 >
                   <resource.icon className="w-12 h-12 text-white mx-auto mb-4" />
                   <h4 className="font-semibold mb-2">{resource.title}</h4>
@@ -757,6 +592,10 @@ export default function Admissions() {
                         {resource.action}
                       </a>
                     </Button>
+                  ) : resource.comingSoon ? (
+                    <span className="inline-block px-3 py-1 bg-white/20 text-white text-xs font-semibold rounded-full border border-white/30">
+                      Coming Soon
+                    </span>
                   ) : (
                     <Button
                       size="sm"
@@ -778,7 +617,7 @@ export default function Admissions() {
         <div className="absolute inset-0 bg-black/10"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6">
-            Ready to Join Our Family?
+            Ready to Join?
           </h2>
           <p className="text-xl lg:text-2xl text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
             We'd love to welcome you and your child to Joy Family Daycare.

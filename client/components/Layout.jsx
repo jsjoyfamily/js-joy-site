@@ -42,14 +42,14 @@ export default function Layout({ children }) {
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 overflow-hidden">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F3e5d7cba4a39442dbacdba18064de92b%2F0ced3e0a6e0146d68409ab1369061a2d?format=webp&width=800"
-                    alt="Js Joy Family Daycare Logo"
+                    alt="J's Joy Family Daycare Logo"
                     className="w-full h-full object-contain"
                   />
                 </div>
               </div>
               <div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
-                  Js Joy Family
+                  J's Joy Family
                 </h1>
                 <p className="text-sm text-orange-600 font-medium">
                   Daycare & Learning Center
@@ -160,18 +160,18 @@ export default function Layout({ children }) {
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg overflow-hidden">
                   <img
                     src="https://cdn.builder.io/api/v1/image/assets%2F3e5d7cba4a39442dbacdba18064de92b%2F0ced3e0a6e0146d68409ab1369061a2d?format=webp&width=800"
-                    alt="Js Joy Family Daycare Logo"
+                    alt="J's Joy Family Daycare Logo"
                     className="w-full h-full object-contain"
                   />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold">Js Joy Family Daycare</h3>
+                  <h3 className="text-2xl font-bold">J's Joy Family Daycare</h3>
                   <p className="text-orange-400">Where Hearts Find Joy</p>
                 </div>
               </div>
               <p className="text-gray-300 text-sm leading-relaxed mb-6 max-w-md">
                 A nurturing family home daycare providing exceptional care and
-                early education for children 6 months to 4 years old since 2009.
+                early education for children 6 months to 4 years old since 2019.
               </p>
 
               {/* Key Features */}
@@ -278,7 +278,7 @@ export default function Layout({ children }) {
           <div className="border-t border-gray-700 mt-12 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <div className="text-gray-400 text-sm text-center md:text-left">
-                © 2024 Js Joy Family Daycare. All rights reserved. Licensed
+                © 2024 J's Joy Family Daycare. All rights reserved. Licensed
                 Family Daycare Provider.
               </div>
               <div className="mt-4 md:mt-0">

@@ -248,6 +248,18 @@ export default function Index() {
                         Home-Like Environment
                       </span>
                     </div>
+                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                      <CheckCircle className="w-5 h-5 text-green-600" />
+                      <span className="text-gray-700 font-medium">
+                        Large Outdoor Play Area
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 bg-teal-50 rounded-lg">
+                      <CheckCircle className="w-5 h-5 text-teal-600" />
+                      <span className="text-gray-700 font-medium">
+                        Highly Ventilated Multi-Zone Play
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
