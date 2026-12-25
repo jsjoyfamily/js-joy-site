@@ -10,8 +10,11 @@ import {
   Heart,
   Clock,
   Award,
+  LogIn,
 } from "lucide-react";
 import { useState } from "react";
+
+const PORTAL_SIGN_IN_URL = "https://daycareportal.org/s/js-joy-family-3428";
 
 export default function Layout({ children }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -79,6 +82,20 @@ export default function Layout({ children }) {
             <div className="flex items-center space-x-4">
               <Button
                 asChild
+                variant="outline"
+                className="hidden md:inline-flex border-orange-500 bg-white text-orange-600 hover:bg-orange-50 hover:text-orange-700 transition-all duration-300"
+              >
+                <a
+                  href={PORTAL_SIGN_IN_URL}
+                  aria-label="Sign in to the Daycare Portal"
+                  className="flex items-center gap-2"
+                >
+                  <LogIn className="w-4 h-4" />
+                  Sign In
+                </a>
+              </Button>
+              <Button
+                asChild
                 className="hidden md:inline-flex bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <a
@@ -95,6 +112,8 @@ export default function Layout({ children }) {
               {/* Mobile menu button */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMobileMenuOpen}
                 className="md:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
               >
                 {isMobileMenuOpen ? (
@@ -127,7 +146,21 @@ export default function Layout({ children }) {
                 ))}
                 <Button
                   asChild
-                  className="mx-4 mt-4 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
+                  variant="outline"
+                  className="mx-4 mt-4 border-orange-500 bg-white text-orange-600 hover:bg-orange-50 hover:text-orange-700"
+                >
+                  <a
+                    href={PORTAL_SIGN_IN_URL}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-2"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    Sign In
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  className="mx-4 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white"
                 >
                   <a
                     href="https://forms.gle/krsWqr5g7Ch8YWpAA"
@@ -212,6 +245,15 @@ export default function Layout({ children }) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <a
+                    href={PORTAL_SIGN_IN_URL}
+                    className="text-gray-300 hover:text-orange-400 transition-colors text-sm flex items-center group"
+                  >
+                    <span className="w-1 h-1 bg-orange-400 rounded-full mr-3 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                    Parent &amp; Staff Sign In
+                  </a>
+                </li>
               </ul>
             </div>
 
