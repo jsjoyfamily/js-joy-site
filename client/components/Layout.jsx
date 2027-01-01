@@ -215,7 +215,9 @@ export default function Layout({ children }) {
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Clock className="w-4 h-4 text-orange-400" />
-                  <span className="text-gray-300">Weekday Care</span>
+                  <span className="text-gray-300">
+                    Full &amp; Part-Time Care
+                  </span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Heart className="w-4 h-4 text-orange-400" />
