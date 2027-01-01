@@ -62,7 +62,7 @@ export default function Admissions() {
     },
     {
       program: "Toddler Program",
-      ageRange: "1-2 years",
+      ageRange: "1-3 years",
       features: [
         "Individual activities",
         "Language development",
@@ -505,9 +505,15 @@ export default function Admissions() {
                       <span className="font-medium">Saturday</span>
                       <span className="text-red-600">Closed</span>
                     </div>
-                    <div className="flex justify-between items-center py-2">
+                    <div className="flex justify-between items-center py-2 border-b">
                       <span className="font-medium">Sunday</span>
                       <span className="text-red-600">Closed</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2">
+                      <span className="font-medium">Care options</span>
+                      <span className="text-green-600 font-semibold">
+                        Full-time &amp; part-time
+                      </span>
                     </div>
                   </div>
                 </CardContent>

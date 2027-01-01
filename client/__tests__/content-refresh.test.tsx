@@ -211,4 +211,32 @@ describe("Content refresh", () => {
       expect(screen.getByText(title)).toBeInTheDocument();
     }
   });
+
+  it("TC-CR-16 site offers both full-time and part-time care", () => {
+    const home = renderAt(<Index />); // Index renders its own Layout
+    expect(home.container.textContent).toMatch(/full-time and part-time care/);
+    expect(screen.getByText("Full & Part-Time Care")).toBeInTheDocument();
+    home.unmount();
+
+    renderAt(<Admissions />);
+    expect(screen.getByText("Care options")).toBeInTheDocument();
+    expect(screen.getByText("Full-time & part-time")).toBeInTheDocument();
+  });
+
+  it("TC-CR-17 activity room photo leads the facility grid, full width", () => {
+    renderAt(<Index />);
+    const img = screen.getByAltText(/Sunlit activity room/);
+    expect(img).toHaveAttribute("src", "/photos/activity-room.jpg");
+    expect(img.closest("figure")).toHaveClass("col-span-2");
+  });
+
+  it("TC-CR-18 Toddler program covers 1-3 years everywhere, leaving no age gap", () => {
+    for (const Page of [Index, Programs, Admissions]) {
+      const { container, unmount } = renderAt(<Page />);
+      const text = container.textContent ?? "";
+      expect(text).toContain("1-3 years");
+      expect(text).not.toContain("1-2 years");
+      unmount();
+    }
+  });
 });

@@ -79,7 +79,7 @@ export default function Index() {
     {
       icon: Smile,
       title: "Toddler Program",
-      age: "1-2 years",
+      age: "1-3 years",
       description:
         "Active learning through play, exploration, and social interaction",
       features: [
@@ -119,6 +119,12 @@ export default function Index() {
 
   // Photos from the daycare's own Google Maps listing (no children pictured).
   const facilityPhotos = [
+    {
+      src: "/photos/activity-room.jpg",
+      alt: "Sunlit activity room with a child-size table and chairs, a play mat and tall windows",
+      caption: "Activity room",
+      wide: true,
+    },
     {
       src: "/photos/indoor-play.jpg",
       alt: "Bright indoor play room with a play mat, bookshelves and toys",
@@ -183,8 +189,9 @@ export default function Index() {
                 </span>
               </h1>
               <p className="text-xl lg:text-2xl text-gray-600 mb-8 leading-relaxed max-w-2xl">
-                A nurturing home-based daycare providing personalized care and
-                early education for children 6 months to 4 years old.
+                A nurturing home-based daycare providing personalized full-time
+                and part-time care and early education for children 6 months to
+                4 years old.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -525,7 +532,7 @@ export default function Index() {
               {facilityPhotos.map((photo) => (
                 <figure
                   key={photo.src}
-                  className="relative overflow-hidden rounded-2xl shadow-lg bg-white"
+                  className={`relative overflow-hidden rounded-2xl shadow-lg bg-white ${photo.wide ? "col-span-2" : ""}`}
                 >
                   <img
                     src={photo.src}

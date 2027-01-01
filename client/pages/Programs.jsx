@@ -136,7 +136,7 @@ export default function Programs() {
       id: "toddlers",
       icon: Smile,
       title: "Toddler Program",
-      age: "1-2 years",
+      age: "1-3 years",
       description:
         "Active learning through exploration, language development, and social skill building",
       color: "from-blue-400 to-blue-600",
@@ -289,7 +289,7 @@ export default function Programs() {
             >
               <Smile className="w-12 h-12 text-blue-500 mx-auto mb-3" />
               <h3 className="font-bold text-gray-900">Toddlers</h3>
-              <p className="text-sm text-gray-600">1-2 years</p>
+              <p className="text-sm text-gray-600">1-3 years</p>
             </div>
             <div
               className="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105"
