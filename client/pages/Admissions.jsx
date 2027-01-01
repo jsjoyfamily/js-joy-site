@@ -62,7 +62,7 @@ export default function Admissions() {
     },
     {
       program: "Toddler Program",
-      ageRange: "1-2 years",
+      ageRange: "1-3 years",
       features: [
         "Individual activities",
         "Language development",

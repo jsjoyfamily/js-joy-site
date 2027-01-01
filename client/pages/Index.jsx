@@ -79,7 +79,7 @@ export default function Index() {
     {
       icon: Smile,
       title: "Toddler Program",
-      age: "1-2 years",
+      age: "1-3 years",
       description:
         "Active learning through play, exploration, and social interaction",
       features: [

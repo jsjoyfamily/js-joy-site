@@ -229,4 +229,14 @@ describe("Content refresh", () => {
     expect(img).toHaveAttribute("src", "/photos/activity-room.jpg");
     expect(img.closest("figure")).toHaveClass("col-span-2");
   });
+
+  it("TC-CR-18 Toddler program covers 1-3 years everywhere, leaving no age gap", () => {
+    for (const Page of [Index, Programs, Admissions]) {
+      const { container, unmount } = renderAt(<Page />);
+      const text = container.textContent ?? "";
+      expect(text).toContain("1-3 years");
+      expect(text).not.toContain("1-2 years");
+      unmount();
+    }
+  });
 });
