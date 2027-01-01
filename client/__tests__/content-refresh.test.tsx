@@ -71,6 +71,10 @@ describe("Content refresh", () => {
     const html = readFileSync(resolve(__dirname, "../../index.html"), "utf8");
     expect(html).toContain('property="og:title"');
     expect(html).not.toContain("cdn.builder.io");
+    // One index.html serves every route, so a fixed canonical/og:url would
+    // mark /programs and /admissions as copies of the home page.
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).not.toContain('property="og:url"');
     const ld = html.match(
       /<script type="application\/ld\+json">([\s\S]*?)<\/script>/,
     );
