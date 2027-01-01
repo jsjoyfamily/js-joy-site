@@ -1,11 +1,16 @@
 # Js Joy Family Daycare Website
 
-A modern, responsive React-based website for Joy Family Daycare, featuring beautiful design, comprehensive information about programs and services, and easy navigation for parents.
+A modern, responsive React-based website for J's Joy Family Daycare, featuring beautiful design, comprehensive information about programs and services, and easy navigation for parents.
 
 ## 🚀 Live Website
 
-- **Development**: https://7837e9d0526242d88952e7b4be382382-0b851ece2f91412d93652352b.fly.dev/
-- **Production**: (To be deployed via GitHub Pages)
+- **Production**: https://jsjoyfamily.com (Netlify; every merge to `main` deploys)
+- **Pull requests** get a Netlify deploy preview to check before merging.
+- **Live routes**: `/` (Home), `/programs` (Programs), `/admissions` (Stay Informed).
+  `About.jsx` and `Gallery.jsx` are kept in the repo but are **not routed** (the Gallery
+  still uses placeholder images). Add the route back in `client/App.jsx` when ready.
+- **Yearly upkeep**: the holiday calendar in `client/pages/Admissions.jsx`
+  (`calendarYear` and `holidayGroups`) must be updated every December.
 
 ---
 

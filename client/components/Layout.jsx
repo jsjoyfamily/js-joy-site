@@ -13,8 +13,7 @@ import {
   LogIn,
 } from "lucide-react";
 import { useState } from "react";
-
-const PORTAL_SIGN_IN_URL = "https://daycareportal.org/s/js-joy-family-3428";
+import { LICENSE, CARING_SINCE, PORTAL_SIGN_IN_URL } from "@/lib/school";
 
 export default function Layout({ children }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -44,7 +43,7 @@ export default function Layout({ children }) {
               <div className="relative">
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 overflow-hidden">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F3e5d7cba4a39442dbacdba18064de92b%2F0ced3e0a6e0146d68409ab1369061a2d?format=webp&width=800"
+                    src="/logo.webp"
                     alt="J's Joy Family Daycare Logo"
                     className="w-full h-full object-contain"
                   />
@@ -192,7 +191,7 @@ export default function Layout({ children }) {
               <div className="flex items-center space-x-4 mb-6">
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center shadow-lg overflow-hidden">
                   <img
-                    src="https://cdn.builder.io/api/v1/image/assets%2F3e5d7cba4a39442dbacdba18064de92b%2F0ced3e0a6e0146d68409ab1369061a2d?format=webp&width=800"
+                    src="/logo.webp"
                     alt="J's Joy Family Daycare Logo"
                     className="w-full h-full object-contain"
                   />
@@ -204,7 +203,8 @@ export default function Layout({ children }) {
               </div>
               <p className="text-gray-300 text-sm leading-relaxed mb-6 max-w-md">
                 A nurturing family home daycare providing exceptional care and
-                early education for children 6 months to 4 years old since 2019.
+                early education for children 6 months to 4 years old since{" "}
+                {CARING_SINCE}.
               </p>
 
               {/* Key Features */}
@@ -215,7 +215,7 @@ export default function Layout({ children }) {
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Clock className="w-4 h-4 text-orange-400" />
-                  <span className="text-gray-300">Flexible Hours</span>
+                  <span className="text-gray-300">Weekday Care</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Heart className="w-4 h-4 text-orange-400" />
@@ -320,8 +320,25 @@ export default function Layout({ children }) {
           <div className="border-t border-gray-700 mt-12 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <div className="text-gray-400 text-sm text-center md:text-left">
-                © 2024 J's Joy Family Daycare. All rights reserved. Licensed
-                Family Daycare Provider.
+                <div>
+                  © {new Date().getFullYear()} J's Joy Family Daycare. All
+                  rights reserved.
+                </div>
+                <div className="mt-1">
+                  State licensed {LICENSE.facilityType} ·{" "}
+                  <span className="whitespace-nowrap">
+                    Facility #
+                    <a
+                      href={LICENSE.lookupUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View California license record for facility ${LICENSE.facilityNumber}`}
+                      className="underline hover:text-orange-400"
+                    >
+                      {LICENSE.facilityNumber}
+                    </a>
+                  </span>
+                </div>
               </div>
               <div className="mt-4 md:mt-0">
                 <Button
