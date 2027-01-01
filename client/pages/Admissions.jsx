@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Layout from "@/components/Layout";
+import { PORTAL_SIGN_IN_URL } from "@/lib/school";
 import {
   DollarSign,
   Calendar,
@@ -34,6 +35,7 @@ import {
   Home,
   Activity,
   Utensils,
+  ClipboardList,
 } from "lucide-react";
 
 export default function Admissions() {
@@ -83,106 +85,126 @@ export default function Admissions() {
   const includedServices = [
     { icon: Utensils, service: "Nutritious meals and snacks" },
     { icon: Activity, service: "All learning materials and supplies" },
-    { icon: Camera, service: "Daily photos and updates" },
-    { icon: BookOpen, service: "Educational activities and field trips" },
+    { icon: Camera, service: "Daily updates and photo stories" },
+    { icon: BookOpen, service: "Educational activities and outdoor play" },
     { icon: Heart, service: "Individualized care plans" },
     { icon: Shield, service: "Licensed and insured facility" },
   ];
 
+  // Update every December for the coming year.
+  const calendarYear = 2027;
+
   const holidayGroups = [
     {
       month: "January",
-      events: ["New Year's Day (Jan 1)", "Martin Luther King Jr. Day (3rd Mon)"],
+      events: [
+        "New Year's Day (Fri, Jan 1)",
+        "Martin Luther King Jr. Day (Mon, Jan 18)",
+      ],
     },
     {
       month: "February",
-      events: ["Presidents' Day (3rd Mon)"],
+      events: ["Presidents' Day (Mon, Feb 15)"],
     },
     {
       month: "March",
-      events: ["César Chávez Day (Mar 31)"],
+      events: ["César Chávez Day (Wed, Mar 31)"],
     },
     {
       month: "May",
-      events: ["Memorial Day (Last Mon)"],
+      events: ["Memorial Day (Mon, May 31)"],
     },
     {
       month: "June",
-      events: ["Juneteenth (Jun 19)"],
+      events: ["Juneteenth (observed Fri, Jun 18)"],
     },
     {
       month: "July",
-      events: ["Independence Day (Jul 4)", "Summer Break — 1 week (dates announced in June)"],
+      events: [
+        "Independence Day (observed Mon, Jul 5)",
+        "Summer Break — 1 week (dates announced in June)",
+      ],
     },
     {
       month: "September",
-      events: ["Labor Day (1st Mon)"],
+      events: ["Labor Day (Mon, Sep 6)"],
     },
     {
       month: "November",
-      events: ["Veterans Day (Nov 11)", "Thanksgiving Day (4th Thu)", "Day After Thanksgiving"],
+      events: [
+        "Veterans Day (Thu, Nov 11)",
+        "Thanksgiving Day (Thu, Nov 25)",
+        "Day After Thanksgiving (Fri, Nov 26)",
+      ],
     },
     {
       month: "December",
-      events: ["Christmas & Winter Break (Dec 24–30)", "New Year's Eve (Dec 31)"],
+      events: [
+        "Christmas & Winter Break (Fri, Dec 24 – Thu, Dec 30)",
+        "New Year's Eve (Fri, Dec 31)",
+      ],
     },
   ];
 
-
   const specialEvents = [
-    { month: "May", event: "Mother's Day Celebration (2nd Sun)", color: "bg-pink-100 text-pink-800" },
-    { month: "October", event: "Halloween (Oct 31)", color: "bg-orange-100 text-orange-800" },
-    { month: "Oct/Nov", event: "Diwali", color: "bg-yellow-100 text-yellow-800" },
+    {
+      month: "May",
+      event: "Mother's Day Celebration (Sun, May 9)",
+      color: "bg-pink-100 text-pink-800",
+    },
+    {
+      month: "October",
+      event: "Halloween (Sun, Oct 31)",
+      color: "bg-orange-100 text-orange-800",
+    },
+    {
+      month: "Oct/Nov",
+      event: "Diwali",
+      color: "bg-yellow-100 text-yellow-800",
+    },
   ];
 
   const communicationMethods = [
     {
-      icon: Phone,
-      title: "Daily Reports",
-      description: "Detailed daily summaries sent via our parent app",
+      icon: Activity,
+      title: "Daily Activity Feed",
+      description: "Your child's day as it happens, in Daycare Portal",
       features: [
-        "Meal times and amounts",
-        "Nap schedules",
-        "Activities participated in",
-        "Diaper changes",
-        "Mood and behavior notes",
+        "Meals and how much was eaten",
+        "Naps and sleep checks",
+        "Diaper and potty changes",
+        "Daily health checks",
+        "Teacher notes and observations",
       ],
     },
     {
       icon: Camera,
-      title: "Photo Sharing",
-      description: "Real-time photos of your child's day",
+      title: "Photo Stories",
+      description: "Stories about your child's day, with photos",
       features: [
         "Activity photos",
         "Milestone moments",
         "Art projects",
         "Group activities",
-        "Secure family-only access",
+        "Secure sign-in for families",
       ],
     },
     {
-      icon: MessageCircle,
-      title: "Direct Messaging",
-      description: "Instant communication with your child's teachers",
+      icon: FileText,
+      title: "Documents & Forms",
+      description: "Paperwork done online, not on paper",
       features: [
-        "Ask questions anytime",
-        "Share important information",
-        "Schedule parent conferences",
-        "Get quick updates",
-        "Emergency notifications",
+        "Forms from the daycare",
+        "Fill them in from your phone",
+        "Upload documents securely",
+        "Reminder of forms still to do",
       ],
     },
     {
       icon: Calendar,
-      title: "Event Updates",
-      description: "Stay informed about special events and announcements",
-      features: [
-        "Field trip notifications",
-        "Special celebrations",
-        "Menu changes",
-        "Holiday schedules",
-        "Parent meeting invites",
-      ],
+      title: "Calendar & Menus",
+      description: "Plan ahead with the school calendar",
+      features: ["Holiday closures", "Special celebrations", "Weekly menus"],
     },
   ];
 
@@ -199,8 +221,8 @@ export default function Admissions() {
       icon: Utensils,
       title: "Weekly Menus",
       description: "Nutritious meal plans and snack schedules",
-      action: "Coming Soon",
-      comingSoon: true,
+      action: "View in Daycare Portal",
+      link: PORTAL_SIGN_IN_URL,
     },
     {
       icon: Activity,
@@ -217,8 +239,9 @@ export default function Admissions() {
       <section className="relative py-20 lg:py-32 bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-purple-500/5 to-blue-500/5"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold mb-6">
-            👨‍👩‍👧‍👦 Stay Informed
+          <span className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold mb-6">
+            <Users className="w-4 h-4" aria-hidden="true" />
+            Stay Informed
           </span>
           <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 mb-6">
             Everything You
@@ -227,9 +250,9 @@ export default function Admissions() {
             </span>
           </h1>
           <p className="text-xl lg:text-2xl text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed">
-            From program details to daily communication, we've made it easy
-            for parents to stay connected and informed about their child's care
-            and development.
+            From program details to daily communication, we've made it easy for
+            parents to stay connected and informed about their child's care and
+            development.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
@@ -265,8 +288,9 @@ export default function Admissions() {
       <section id="tuition" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="inline-block px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-semibold mb-4">
-              📋 Program Information
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-semibold mb-4">
+              <ClipboardList className="w-4 h-4" aria-hidden="true" />
+              Program Information
             </span>
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
               Affordable Quality Care
@@ -357,7 +381,8 @@ export default function Admissions() {
                 </div>
                 <div className="mt-6 pt-6 border-t text-center">
                   <p className="text-sm text-gray-600">
-                    Contact us to learn more about enrollment and program details.
+                    Contact us to learn more about enrollment and program
+                    details.
                   </p>
                 </div>
               </CardContent>
@@ -373,16 +398,17 @@ export default function Admissions() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="inline-block px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-4">
-              �� Calendar & Events
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-4">
+              <CalendarDays className="w-4 h-4" aria-hidden="true" />
+              Calendar & Events
             </span>
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
               Stay Connected
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Never miss important dates, special events, or celebrations. Our
-              calendar keeps you updated on everything happening at Joy Family
-              Daycare.
+              calendar keeps you updated on everything happening at J's Joy
+              Family Daycare.
             </p>
           </div>
 
@@ -391,7 +417,7 @@ export default function Admissions() {
             <div>
               <h3 className="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-3">
                 <CalendarDays className="w-6 h-6 text-blue-600" />
-                Holiday Calendar
+                {calendarYear} Holiday Calendar
               </h3>
               <Card>
                 <CardContent className="p-6">
@@ -403,7 +429,10 @@ export default function Admissions() {
                         </span>
                         <ul className="space-y-1 flex-1">
                           {group.events.map((event, idx) => (
-                            <li key={idx} className="flex items-center gap-2 text-sm text-gray-700">
+                            <li
+                              key={idx}
+                              className="flex items-center gap-2 text-sm text-gray-700"
+                            >
                               <span className="w-1.5 h-1.5 bg-red-400 rounded-full shrink-0" />
                               {event}
                             </li>
@@ -413,7 +442,8 @@ export default function Admissions() {
                     ))}
                   </div>
                   <div className="mt-6 pt-4 border-t text-xs text-gray-500">
-                    All listed dates are closures. Emergency closure notifications sent via app and email.
+                    All listed dates are closures. We let families know directly
+                    about any emergency closure.
                   </div>
                 </CardContent>
               </Card>
@@ -428,12 +458,21 @@ export default function Admissions() {
                 <CardContent className="pt-0">
                   <div className="space-y-3">
                     {specialEvents.map((ev, index) => (
-                      <div key={index} className="flex items-center justify-between">
+                      <div
+                        key={index}
+                        className="flex items-center justify-between"
+                      >
                         <div className="flex items-center gap-3">
-                          <span className="w-16 text-xs font-semibold text-gray-500 shrink-0">{ev.month}</span>
-                          <span className="text-sm text-gray-800">{ev.event}</span>
+                          <span className="w-16 text-xs font-semibold text-gray-500 shrink-0">
+                            {ev.month}
+                          </span>
+                          <span className="text-sm text-gray-800">
+                            {ev.event}
+                          </span>
                         </div>
-                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${ev.color}`}>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-xs font-medium ${ev.color}`}
+                        >
                           Celebration
                         </span>
                       </div>
@@ -480,10 +519,14 @@ export default function Admissions() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3 text-sm text-gray-600">
-                    <p>• We are closed on all major holidays, as per states calendar</p>
+                    <p>
+                      • We are closed on all major California state holidays
+                    </p>
                     <p>• Two weeks advance notice for special closures</p>
                     <p>• No make-up days available for planned closures</p>
-                    <p>• Emergency closure notifications via app and email</p>
+                    <p>
+                      • Families are contacted directly about emergency closures
+                    </p>
                   </div>
                 </CardContent>
               </Card>
@@ -495,15 +538,26 @@ export default function Admissions() {
                 <CardContent>
                   <div className="space-y-3 text-sm text-gray-600">
                     <p>• We love celebrating your child's special day!</p>
-                    <p>• Parents are welcome to bring a store-bought treat to share with the group</p>
-                    <p>• Please notify us at least 2 days in advance so we can plan accordingly</p>
-                    <p>• We are a vegetarian facility — please ensure treats are vegetarian-friendly</p>
+                    <p>
+                      • Parents are welcome to bring a store-bought treat to
+                      share with the group
+                    </p>
+                    <p>
+                      • Please notify us at least 2 days in advance so we can
+                      plan accordingly
+                    </p>
+                    <p>
+                      • We are a vegetarian facility — please ensure treats are
+                      vegetarian-friendly
+                    </p>
                     <p>• Note: We are NOT a nut-free or dairy-free facility</p>
-                    <p>• Homemade treats are not permitted due to allergy and safety policies</p>
+                    <p>
+                      • Homemade treats are not permitted due to allergy and
+                      safety policies
+                    </p>
                   </div>
                 </CardContent>
               </Card>
-
             </div>
           </div>
         </div>
@@ -513,16 +567,23 @@ export default function Admissions() {
       <section id="communication" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="inline-block px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold mb-4">
-              💬 Family Communication
+            <span className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-semibold mb-4">
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              Family Communication
             </span>
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
               Always Connected to Your Child's Day
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We believe parents should never wonder what their child is doing.
-              Our comprehensive communication system keeps you informed and
-              connected throughout the day.
+              Families follow their child's day in{" "}
+              <a
+                href={PORTAL_SIGN_IN_URL}
+                className="text-purple-700 font-semibold underline hover:text-purple-900"
+              >
+                Daycare Portal
+              </a>{" "}
+              from any phone or computer. Questions? Call or text us anytime at
+              +1 650 761 0969.
             </p>
           </div>
 
@@ -588,7 +649,12 @@ export default function Admissions() {
                       variant="secondary"
                       className="bg-white text-purple-600 hover:bg-gray-100"
                     >
-                      <a href={resource.link} download={resource.download}>
+                      <a
+                        href={resource.link}
+                        {...(resource.download
+                          ? { download: resource.download }
+                          : {})}
+                      >
                         {resource.action}
                       </a>
                     </Button>
@@ -620,7 +686,7 @@ export default function Admissions() {
             Ready to Join?
           </h2>
           <p className="text-xl lg:text-2xl text-white/90 mb-10 max-w-3xl mx-auto leading-relaxed">
-            We'd love to welcome you and your child to Joy Family Daycare.
+            We'd love to welcome you and your child to J's Joy Family Daycare.
             Contact us today to schedule a visit and learn more about
             enrollment.
           </p>

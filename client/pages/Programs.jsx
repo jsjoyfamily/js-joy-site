@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import Layout from "@/components/Layout";
+import { LICENSE, yearsOfExperience } from "@/lib/school";
 import {
   Baby,
   Smile,
@@ -25,6 +26,7 @@ import {
   Target,
   Shield,
   Award,
+  GraduationCap,
 } from "lucide-react";
 
 export default function Programs() {
@@ -38,18 +40,51 @@ export default function Programs() {
     }
   };
 
+  // The daycare's own posted Daily Routine (shared on its Google Maps listing).
+  const dailyRoutine = [
+    {
+      time: "From 8:30 AM",
+      activity:
+        "Welcome! Children arrive, greet parents and interact with the babies. Daily health check.",
+    },
+    {
+      time: "8:30 – 9:00 AM",
+      activity: "Breakfast for older babies; bottles offered to younger babies",
+    },
+    {
+      time: "9:00 – 10:00 AM",
+      activity:
+        "Infant nap / free play. Book reading and songs for young toddlers",
+    },
+    { time: "10:00 – 11:00 AM", activity: "Outdoor play" },
+    {
+      time: "11:00 AM – 12:00 PM",
+      activity: "Hand wash, lunch, diaper change",
+    },
+    { time: "11:30 AM – 2:00 PM", activity: "Nap time" },
+    {
+      time: "2:00 – 4:00 PM",
+      activity:
+        "Snacks, diaper change for older babies; bottles offered to younger babies. Free play, music",
+    },
+    { time: "4:00 – 5:00 PM", activity: "Outdoor play" },
+    { time: "5:00 – 5:30 PM", activity: "Diaper change, music and free play" },
+    { time: "5:30 PM", activity: "Greet parents and say goodbye" },
+  ];
+
   const programs = [
     {
       id: "infants",
       icon: Baby,
       title: "Infant Care Program",
       age: "6-12 months",
-      capacity: "4 children",
       description:
         "Gentle, nurturing care focused on building trust and early development milestones",
       color: "from-pink-400 to-pink-600",
       borderColor: "border-pink-200",
       bgColor: "bg-pink-50",
+      iconColor: "text-pink-600",
+      labelColor: "text-pink-800",
       learningAreas: [
         {
           title: "Physical Development",
@@ -88,19 +123,6 @@ export default function Programs() {
           ],
         },
       ],
-      dailySchedule: [
-        { time: "8:30-9:00 AM", activity: "Arrival & Free Play" },
-        { time: "9:00-9:30 AM", activity: "Breakfast & Diaper Changes" },
-        { time: "9:30-10:30 AM", activity: "Tummy Time & Sensory Play" },
-        { time: "10:30-11:30 AM", activity: "Morning Nap" },
-        { time: "11:30-12:00 PM", activity: "Outdoor Time & Exploration" },
-        { time: "12:00-1:00 PM", activity: "Lunch & Quiet Activities" },
-        { time: "1:00-3:00 PM", activity: "Free Play" },
-        { time: "3:00-3:30 PM", activity: "Snack & Music Time" },
-        { time: "3:30-4:00 PM", activity: "Story Time & Calm Play" },
-        { time: "4:00-5:00 PM", activity: "Evening Nap" },
-        { time: "5:00-5:30 PM", activity: "Departure Preparations" },
-      ],
       milestones: [
         "Sits without support",
         "Transfers objects between hands",
@@ -115,12 +137,13 @@ export default function Programs() {
       icon: Smile,
       title: "Toddler Program",
       age: "1-2 years",
-      capacity: "6 children",
       description:
         "Active learning through exploration, language development, and social skill building",
       color: "from-blue-400 to-blue-600",
       borderColor: "border-blue-200",
       bgColor: "bg-blue-50",
+      iconColor: "text-blue-600",
+      labelColor: "text-blue-800",
       learningAreas: [
         {
           title: "Language & Literacy",
@@ -159,20 +182,6 @@ export default function Programs() {
           ],
         },
       ],
-      dailySchedule: [
-        { time: "8:30-9:00 AM", activity: "Arrival & Free Choice Play" },
-        { time: "9:00-9:30 AM", activity: "Breakfast & Social Time" },
-        { time: "9:30-10:30 AM", activity: "Circle Time & Songs" },
-        { time: "10:30-11:00 AM", activity: "Snack & Independence Practice" },
-        { time: "11:00-12:00 PM", activity: "Outdoor Exploration & Neighborhood Walk" },
-        { time: "12:00-12:30 PM", activity: "Pre-Lunch Activities" },
-        { time: "12:30-1:30 PM", activity: "Lunch & Cleanup Help" },
-        { time: "1:30-3:00 PM", activity: "Nap Time" },
-        { time: "3:00-3:30 PM", activity: "Quiet Waking Activities" },
-        { time: "3:30-4:30 PM", activity: "Art & Creative Expression" },
-        { time: "4:30-5:00 PM", activity: "Active Play & Movement" },
-        { time: "5:00-5:30 PM", activity: "Fruits/Snack & Departure Preparations" },
-      ],
       milestones: [
         "Walks independently",
         "Uses 10-50 words",
@@ -187,12 +196,13 @@ export default function Programs() {
       icon: Star,
       title: "Beginner Preschool",
       age: "3-4 years",
-      capacity: "8 children",
       description:
         "School readiness program focused on academic foundations and social development",
       color: "from-green-400 to-green-600",
       borderColor: "border-green-200",
       bgColor: "bg-green-50",
+      iconColor: "text-green-600",
+      labelColor: "text-green-800",
       learningAreas: [
         {
           title: "Pre-Academic Skills",
@@ -231,20 +241,6 @@ export default function Programs() {
           ],
         },
       ],
-      dailySchedule: [
-        { time: "8:30-9:00 AM", activity: "Arrival & Centers" },
-        { time: "9:00-9:30 AM", activity: "Breakfast & Morning Meeting" },
-        { time: "9:30-10:00 AM", activity: "Circle Time & Calendar" },
-        { time: "10:00-11:00 AM", activity: "Learning Centers Rotation" },
-        { time: "11:00-11:30 AM", activity: "Snack & Social Skills" },
-        { time: "11:30-12:30 PM", activity: "Outdoor Learning & Play" },
-        { time: "12:30-1:30 PM", activity: "Lunch & Table Manners" },
-        { time: "1:30-2:30 PM", activity: "Quiet Time & Rest" },
-        { time: "2:30-3:30 PM", activity: "Science & Discovery" },
-        { time: "3:30-4:00 PM", activity: "Creative Arts Time" },
-        { time: "4:00-5:00 PM", activity: "Gross Motor Activities" },
-        { time: "5:00-5:30 PM", activity: "Snack Time & Reflection" },
-      ],
       milestones: [
         "Speaks in complete sentences",
         "Recognizes some letters",
@@ -262,8 +258,9 @@ export default function Programs() {
       <section className="relative py-20 lg:py-32 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="inline-block px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
-            🎓 Age-Appropriate Learning Programs
+          <span className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-semibold mb-6">
+            <GraduationCap className="w-4 h-4" aria-hidden="true" />
+            Age-Appropriate Learning Programs
           </span>
           <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 mb-6">
             Our
@@ -306,6 +303,48 @@ export default function Programs() {
         </div>
       </section>
 
+      {/* A Day at J's Joy */}
+      <section id="daily-routine" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                <Clock className="w-10 h-10 text-blue-600" />A Day at J's Joy
+              </h2>
+              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                A calm, predictable rhythm with two outdoor play times, home
+                meals and a long afternoon nap. Each child's feeding and nap
+                times follow their own needs.
+              </p>
+              <img
+                src="/photos/sunny-deck.jpg"
+                alt="Sunny backyard deck with ride-on toys"
+                loading="lazy"
+                className="w-full h-64 object-cover rounded-2xl shadow-lg"
+              />
+            </div>
+            <Card className="overflow-hidden">
+              <CardContent className="p-0">
+                {dailyRoutine.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className={`flex items-start gap-4 p-4 ${idx % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
+                  >
+                    <div className="text-sm font-semibold text-gray-800 min-w-[150px]">
+                      {item.time}
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0" />
+                    <div className="text-sm text-gray-600 flex-1">
+                      {item.activity}
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Detailed Programs Sections */}
       {programs.map((program, index) => (
         <section
@@ -319,12 +358,8 @@ export default function Programs() {
               <div
                 className={`inline-flex items-center gap-3 px-6 py-3 ${program.bgColor} rounded-full mb-6`}
               >
-                <program.icon
-                  className={`w-6 h-6 text-${program.color.split("-")[1]}-600`}
-                />
-                <span
-                  className={`text-${program.color.split("-")[1]}-800 font-semibold`}
-                >
+                <program.icon className={`w-6 h-6 ${program.iconColor}`} />
+                <span className={`${program.labelColor} font-semibold`}>
                   {program.title}
                 </span>
               </div>
@@ -338,12 +373,6 @@ export default function Programs() {
                     Ages {program.age}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Users className="w-5 h-5 text-gray-500" />
-                  <span className="text-lg font-medium text-gray-700">
-                    {program.capacity}
-                  </span>
-                </div>
               </div>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                 {program.description}
@@ -351,65 +380,35 @@ export default function Programs() {
             </div>
 
             {/* Learning Areas */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-              <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-3">
-                  <Brain className="w-6 h-6 text-purple-600" />
-                  Learning Areas
-                </h3>
-                <div className="space-y-6">
-                  {program.learningAreas.map((area, idx) => (
-                    <Card
-                      key={idx}
-                      className={`border-l-4 ${program.borderColor} hover:shadow-lg transition-all duration-300`}
-                    >
-                      <CardHeader className="pb-3">
-                        <CardTitle className="text-lg">{area.title}</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                          {area.activities.map((activity, actIdx) => (
-                            <li
-                              key={actIdx}
-                              className="flex items-center gap-2 text-sm text-gray-600"
-                            >
-                              <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
-                              {activity}
-                            </li>
-                          ))}
-                        </ul>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-
-              {/* Daily Schedule */}
-              <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-3">
-                  <Clock className="w-6 h-6 text-blue-600" />
-                  Daily Schedule
-                </h3>
-                <Card className="overflow-hidden">
-                  <CardContent className="p-0">
-                    <div className="space-y-0">
-                      {program.dailySchedule.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className={`flex items-center gap-4 p-4 ${idx % 2 === 0 ? "bg-gray-50" : "bg-white"} hover:bg-blue-50 transition-colors`}
-                        >
-                          <div className="text-sm font-medium text-gray-700 min-w-[120px]">
-                            {item.time}
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-gray-400" />
-                          <div className="text-sm text-gray-600 flex-1">
-                            {item.activity}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-gray-900 mb-8 flex items-center gap-3">
+                <Brain className="w-6 h-6 text-purple-600" />
+                Learning Areas
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {program.learningAreas.map((area, idx) => (
+                  <Card
+                    key={idx}
+                    className={`border-l-4 ${program.borderColor} hover:shadow-lg transition-all duration-300`}
+                  >
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-lg">{area.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {area.activities.map((activity, actIdx) => (
+                          <li
+                            key={actIdx}
+                            className="flex items-center gap-2 text-sm text-gray-600"
+                          >
+                            <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                            {activity}
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
             </div>
 
@@ -466,8 +465,8 @@ export default function Programs() {
                       Daily Reports
                     </h4>
                     <p className="text-gray-600">
-                      Detailed daily summaries of activities, meals, naps, and
-                      milestones.
+                      A live feed in Daycare Portal of meals, naps, diaper
+                      changes, health checks and teacher notes.
                     </p>
                   </div>
                 </div>
@@ -478,10 +477,11 @@ export default function Programs() {
                   </div>
                   <div>
                     <h4 className="font-bold text-gray-900 mb-2">
-                      Fostering engagement 
+                      Photo Stories &amp; Updates
                     </h4>
                     <p className="text-gray-600">
-                      Attendance tracking, digital check-ins, and real-time messaging, photos, and learning updates.
+                      Check-ins, photo stories about your child's day, forms and
+                      weekly menus, all in Daycare Portal.
                     </p>
                   </div>
                 </div>
@@ -516,16 +516,20 @@ export default function Programs() {
                 </p>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-white rounded-lg p-4">
-                    <div className="text-2xl font-bold text-blue-600">6+</div>
+                    <div className="text-2xl font-bold text-blue-600">
+                      {yearsOfExperience()}+
+                    </div>
                     <div className="text-sm text-gray-600">
                       Years Experience
                     </div>
                   </div>
                   <div className="bg-white rounded-lg p-4">
                     <div className="text-2xl font-bold text-green-600">
-                      100%
+                      {LICENSE.capacity}
                     </div>
-                    <div className="text-sm text-gray-600">Licensed Staff</div>
+                    <div className="text-sm text-gray-600">
+                      Children Max (State Licensed)
+                    </div>
                   </div>
                 </div>
               </div>
